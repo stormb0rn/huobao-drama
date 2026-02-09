@@ -62,6 +62,11 @@ func LoadConfig() (*Config, error) {
 
 	viper.AutomaticEnv()
 
+	// Bind environment variables for Render.com deployment
+	viper.BindEnv("server.port", "PORT")
+	viper.BindEnv("storage.base_url", "STORAGE_BASE_URL")
+	viper.BindEnv("app.debug", "APP_DEBUG")
+
 	if err := viper.ReadInConfig(); err != nil {
 		return nil, fmt.Errorf("failed to read config: %w", err)
 	}

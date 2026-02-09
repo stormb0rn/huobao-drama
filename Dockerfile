@@ -49,7 +49,7 @@ RUN if [ -n "$ALPINE_MIRROR" ]; then \
     fi
 
 # 配置 Go 代理（使用 ENV 持久化到运行时）
-ENV GOPROXY=${GO_PROXY:-https://goproxy.cn,direct}
+ENV GOPROXY=${GO_PROXY:-https://proxy.golang.org,direct}
 ENV GO111MODULE=on
 
 # 安装必要的构建工具（纯 Go 编译，无需 CGO）
@@ -129,7 +129,7 @@ EXPOSE 5678
 
 # 健康检查
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD wget --no-verbose --tries=1 --spider http://localhost:5678/health || exit 1
+    CMD wget --no-verbose --tries=1 --spider http://localhost:${PORT:-5678}/health || exit 1
 
 # 启动应用
 CMD ["./huobao-drama"]

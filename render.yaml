@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: huobao-drama
+    runtime: docker
+    plan: starter
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    disk:
+      name: huobao-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: APP_DEBUG
+        value: "false"
+      - key: STORAGE_BASE_URL
+        sync: false
